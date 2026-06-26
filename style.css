@@ -1,0 +1,139 @@
+body {
+    background-color: #3D5593;
+    background-image: url("./gif1.gif");
+    background-size: cover;
+    display: flex;
+    align-items: center;
+}
+
+/* Left Card */
+
+div {
+    background-color: #FAD1D1;
+    width: 300px;
+    padding: 10px;
+    margin-top: 35px;
+    margin-left: 35px;
+    text-align: center;
+    border-radius: 300px;
+    transition: .4s;
+}
+
+div:hover {
+    background-color: #D1D1FA;
+    width: 333px;
+}
+
+#hd {
+    color: red;
+    text-align: center;
+    text-decoration: underline wavy;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+#prop {
+    color: rgb(119, 33, 47);
+    text-align: center;
+    font-family: monospace;
+}
+
+/* Profile */
+
+#shik {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+
+    width: 300px;
+    height: 300px;
+
+    border: 20px solid pink;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition: border-color .4s, box-shadow .4s;
+}
+
+/* Keep circle always */
+
+#shik:hover {
+    border-color: hotpink;
+    box-shadow: 0 0 35px hotpink;
+}
+
+/* Images */
+
+.profile-img {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    border-radius: 50%;
+
+    transition: opacity .5s;
+
+    transform-origin: center center;
+}
+
+/* Image Swap */
+
+.default-img {
+    opacity: 1;
+    z-index: 1;
+}
+
+.hover-img {
+    opacity: 0;
+    z-index: 2;
+}
+
+#shik:hover .default-img {
+    opacity: 0;
+}
+
+#shik:hover .hover-img {
+    opacity: 1;
+}
+
+/* CD Spin */
+
+#shik:hover .profile-img {
+    animation: spin 4s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    #shik{
+        width:220px;
+        height:220px;
+        border-width:15px;
+    }
+
+}
+
+@media(max-width:580px){
+
+    #shik{
+        width:150px;
+        height:150px;
+        border-width:10px;
+    }
+
+}
